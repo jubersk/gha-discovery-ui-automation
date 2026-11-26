@@ -48,7 +48,7 @@ public class NavigationSteps {
 
     @Then("the home page should be visible with SignIn button")
     public void verifyHomePage() {
-        Assert.assertTrue(homePage.isSignButtonVisible(), "Home page logo should be visible");
+        Assert.assertTrue(homePage.isSignButtonVisible(), "Home page Sign In button should be visible\"");
     }
 
     @When("I click the home page Sign Up button")

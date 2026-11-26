@@ -1,7 +1,7 @@
 Feature: New member registration
 
   @registration
-  Scenario: Fill registration Step 1 with random member details
+  Scenario: Scenario: Progress through valid registration details to Step 3 without submitting
     Given I launch the GHA DISCOVERY application
     Then the home page should be visible with SignIn button
     When I click the home page Sign Up button
