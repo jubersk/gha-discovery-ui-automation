@@ -36,7 +36,7 @@ public class NavigationSteps {
         }
 
         driver = new ChromeDriver(options);
-        driver.manage().window().setSize(new Dimension(1440, 1000));
+        driver.manage().window().maximize();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
 
         homePage = new HomePage(driver);

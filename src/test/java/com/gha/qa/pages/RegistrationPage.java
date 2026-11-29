@@ -112,22 +112,14 @@ public class RegistrationPage {
 
         details.put("language", selectRandomOption(language));
 
-        details.put(
-                "firstName",
-                pick("Amina", "Sara", "Omar", "Zara", "Rayan", "Arjun")
-        );
+        details.put("firstName", randomString(6));
+        details.put("lastName", randomString(7));
 
-        details.put(
-                "lastName",
-                pick("Khan", "Shaikh", "Patel", "Malik", "Ali", "Shah")
-        );
-
-        // Generates a number from 10000 to 99999.
-        int randomNumber = 10000 + random.nextInt(90000);
+        // Four-digit suffix, matching examples such as 2009.
+        int randomNumber = 1000 + random.nextInt(9000);
 
         String generatedEmail =
                 details.get("firstName")
-                        + "."
                         + details.get("lastName")
                         + randomNumber
                         + "@gha.com";
@@ -138,31 +130,43 @@ public class RegistrationPage {
         type(lastName, details.get("lastName"));
         type(email, details.get("email"));
 
-        // Select Country before handling its dependent State dropdown.
         details.put("country", selectRandomOption(country));
 
         boolean stateShown;
 
         try {
             new WebDriverWait(driver, Duration.ofSeconds(5))
-                    .until(ExpectedConditions.visibilityOfElementLocated(state));
+                    .until(
+                            ExpectedConditions.visibilityOfElementLocated(state)
+                    );
 
             stateShown = true;
         } catch (TimeoutException notShown) {
             stateShown = false;
         }
 
-        if (stateShown) {
-            // Existing helper waits for options and excludes "Select".
-            details.put("state", selectRandomOption(state));
-        } else {
-            details.put("state", "Not displayed");
-        }
+        details.put(
+                "state",
+                stateShown ? selectRandomOption(state) : "Not displayed"
+        );
 
         details.put("city", "Test City");
         type(city, details.get("city"));
 
         return new LinkedHashMap<>(details);
+    }
+
+    private String randomString(int length) {
+        String letters = "abcdefghijklmnopqrstuvwxyz";
+        StringBuilder result = new StringBuilder(length);
+
+        for (int i = 0; i < length; i++) {
+            result.append(
+                    letters.charAt(random.nextInt(letters.length()))
+            );
+        }
+
+        return result.toString();
     }
 
     public boolean fieldsContainGeneratedDetails() {
