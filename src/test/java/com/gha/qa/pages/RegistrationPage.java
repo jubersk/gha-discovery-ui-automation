@@ -15,6 +15,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+/**
+ * @author Juber Shaikh
+ */
+
 public class RegistrationPage {
 
     private final WebDriver driver;
@@ -111,7 +115,6 @@ public class RegistrationPage {
         details.clear();
 
         details.put("language", selectRandomOption(language));
-
         details.put("firstName", randomString(6));
         details.put("lastName", randomString(7));
 

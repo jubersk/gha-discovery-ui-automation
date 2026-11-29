@@ -1,3 +1,4 @@
+# Author: Juber Shaikh
 Feature: New member registration
 
   @registration

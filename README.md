@@ -1,3 +1,4 @@
+**Author:** Juber Shaikh
 # GHA DISCOVERY – UI Automation
 
 Registration automation using **Java, Selenium, Cucumber BDD, TestNG and Maven**.
